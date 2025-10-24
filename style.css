@@ -1,0 +1,246 @@
+/* Variables de color y tipografía */
+:root {
+    --color-primary: #1e40af; /* Azul oscuro corporativo */
+    --color-secondary: #3b82f6; /* Azul claro (para botones y hover) */
+    --color-background: #f8fafc; /* Fondo claro */
+    --color-card-bg: #ffffff; /* Fondo de tarjetas */
+    --color-text: #1f2937; /* Texto principal oscuro */
+    --color-label: #4b5563; /* Texto de etiquetas */
+    --color-success: #10b981; /* Verde para éxito/logrado */
+    --color-error: #ef4444; /* Rojo para errores */
+    --font-family-base: 'Inter', sans-serif;
+}
+
+/* Base y Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family-base);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Contenedor principal */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Estilos del Encabezado */
+.header {
+    text-align: center;
+    padding: 2rem 0;
+    background-color: var(--color-primary);
+    color: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.header h1 {
+    font-size: clamp(1.5rem, 5vw, 2.5rem); /* Responsive font size */
+    font-weight: 800;
+    margin-top: 0.5rem;
+}
+
+.header p {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.bus-icon {
+    width: 3rem;
+    height: 3rem;
+    stroke-width: 2.5;
+}
+
+/* Contenido Principal y Responsive Layout */
+.main-content {
+    display: grid;
+    gap: 1.5rem;
+    /* Layout de una sola columna en móvil (por defecto) */
+    grid-template-columns: 1fr; 
+}
+
+@media (min-width: 768px) {
+    .main-content {
+        grid-template-columns: 1fr 2fr; /* Escritorio: Panel de control (1/3) y Resultados (2/3) */
+    }
+}
+
+/* Estilos Generales de Tarjeta (Card) */
+.card {
+    background-color: var(--color-card-bg);
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.card h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--color-primary);
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 0.5rem;
+}
+
+/* Componentes de Formulario */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--color-label);
+}
+
+.select-field {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    background-color: white;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.select-field:focus {
+    border-color: var(--color-secondary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.select-field:disabled {
+    background-color: #e5e7eb;
+    cursor: not-allowed;
+    color: #6b7280;
+}
+
+/* Botón CTA */
+.cta-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.85rem 1.5rem;
+    background-color: var(--color-secondary);
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, opacity 0.3s;
+    margin-top: 1rem;
+}
+
+.cta-button:hover:not(:disabled) {
+    background-color: var(--color-primary);
+}
+
+.cta-button:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+.cta-button svg {
+    margin-right: 0.5rem;
+}
+
+/* Panel de Resultados */
+.result-panel {
+    min-height: 200px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.result-panel h2 {
+    border-bottom: none;
+    margin-bottom: 1.5rem;
+}
+
+.eta-display {
+    display: flex;
+    flex-wrap: wrap; /* Para que se apilen en móvil */
+    justify-content: center;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.eta-value-box {
+    flex: 1 1 45%; /* Flexible, toma casi la mitad del espacio en escritorio */
+    background-color: #f1f5f9;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    min-width: 150px;
+}
+
+.minutes-box {
+    background-color: var(--color-success);
+    color: white;
+}
+
+.eta-value-box .label {
+    font-weight: 400;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    opacity: 0.8;
+}
+
+.eta-time {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--color-primary);
+}
+
+.minutes-box .eta-countdown {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: white;
+}
+
+.minutes-box .label {
+    color: white;
+}
+
+.error-message {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background-color: #fee2e2;
+    color: var(--color-error);
+    border: 1px solid var(--color-error);
+    border-radius: 0.5rem;
+    font-weight: 600;
+    text-align: left;
+    width: 100%;
+}
+
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 1rem 0;
+    font-size: 0.85rem;
+    color: var(--color-label);
+    border-top: 1px solid #e5e7eb;
+    margin-top: 2rem;
+}

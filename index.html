@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMT-VA | Simulador de Tiempos</title>
+    <!-- Enlace a los estilos CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    <!-- Iconos de Lucide React, aunque es para React, podemos usar los SVG inline -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Fuente Inter de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <!-- Icono de bus -->
+            <i data-lucide="bus-front" class="bus-icon"></i>
+            <h1>SMT-VA Simulador de Tiempos</h1>
+            <p>Valle de Aburrá: Previsibilidad sin GPS</p>
+        </header>
+
+        <main class="main-content">
+            <section class="card control-panel">
+                <h2>Consulta tu Tiempo Estimado de Llegada (ETA)</h2>
+                
+                <div class="form-group">
+                    <label for="select-ruta">Selecciona la Ruta:</label>
+                    <select id="select-ruta" class="select-field">
+                        <option value="">-- Selecciona una Ruta --</option>
+                        <!-- Opciones cargadas por JS -->
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="select-parada">Selecciona la Parada:</label>
+                    <!-- Inicialmente deshabilitado hasta que se elija una ruta -->
+                    <select id="select-parada" class="select-field" disabled>
+                        <option value="">-- Selecciona una Parada --</option>
+                        <!-- Opciones cargadas por JS -->
+                    </select>
+                </div>
+
+                <button id="calcular-eta-btn" class="cta-button" disabled>
+                    <i data-lucide="route"></i>
+                    Calcular ETA
+                </button>
+            </section>
+
+            <!-- Sección de resultados (inicialmente oculta o vacía) -->
+            <section class="card result-panel" id="result-panel">
+                <h2 id="result-title">Esperando Cálculo...</h2>
+                <div class="eta-display">
+                    <div class="eta-value-box">
+                        <p class="label">Próximo Bus a las:</p>
+                        <p id="eta-time" class="eta-time">--:--</p>
+                    </div>
+                    <div class="eta-value-box minutes-box">
+                        <p class="label">Tiempo de Espera:</p>
+                        <p id="eta-countdown" class="eta-countdown">-- min</p>
+                    </div>
+                </div>
+
+                <div id="error-message" class="error-message" style="display: none;"></div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 SMT-VA Proyecto Académico | POO con JavaScript</p>
+        </footer>
+    </div>
+
+    <!-- Enlace al script de la aplicación (debe ir al final del body) -->
+    <script src="/js/simuladorETA.js"></script>
+    <script>
+        // Inicializa los íconos de Lucide
+        lucide.createIcons();
+    </script>
+    
+</body>
+</html>
